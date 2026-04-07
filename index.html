@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Cobble2 — Clinical Precision Acquisition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "on-background": "#e2e2e3",
+                        "on-tertiary-container": "#e2e5ff",
+                        "outline": "#8e90a0",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#b8c4ff",
+                        "on-primary-fixed-variant": "#0736ba",
+                        "primary-fixed-dim": "#b8c3ff",
+                        "surface-container": "#1e2021",
+                        "primary-fixed": "#dde1ff",
+                        "on-secondary-fixed": "#151c27",
+                        "primary-container": "#3b5bdb",
+                        "on-primary-fixed": "#001355",
+                        "secondary-fixed": "#dce2f3",
+                        "secondary-fixed-dim": "#c0c7d6",
+                        "on-primary-container": "#e2e5ff",
+                        "tertiary": "#b8c4ff",
+                        "primary": "#b8c3ff",
+                        "on-primary": "#002388",
+                        "on-secondary-fixed-variant": "#404754",
+                        "tertiary-container": "#365ae1",
+                        "inverse-surface": "#e2e2e3",
+                        "surface-bright": "#38393a",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#e2e2e3",
+                        "inverse-on-surface": "#2f3132",
+                        "on-tertiary-fixed-variant": "#0036bc",
+                        "surface-dim": "#121415",
+                        "on-tertiary-fixed": "#001355",
+                        "surface": "#121415",
+                        "on-surface-variant": "#c4c5d6",
+                        "secondary-container": "#404754",
+                        "surface-container-highest": "#333536",
+                        "on-secondary-container": "#aeb5c5",
+                        "inverse-primary": "#3052d2",
+                        "surface-tint": "#b8c3ff",
+                        "background": "#121415",
+                        "outline-variant": "#444654",
+                        "tertiary-fixed": "#dde1ff",
+                        "on-secondary": "#2a313d",
+                        "surface-container-low": "#1a1c1d",
+                        "surface-variant": "#333536",
+                        "secondary": "#c0c7d6",
+                        "surface-container-lowest": "#0c0e0f",
+                        "surface-container-high": "#282a2b",
+                        "on-tertiary": "#002486"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem",
+                        lg: "0.25rem",
+                        xl: "0.5rem",
+                        full: "0.75rem"
+                    },
+                    fontFamily: {
+                        headline: ["Space Grotesk", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                        label: ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            background: rgba(18, 20, 21, 0.8);
+        }
+
+        .clinical-gradient {
+            background: linear-gradient(135deg, #3b5bdb 0%, #b8c3ff 100%);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(184, 195, 255, 0.3);
+        }
+
+        /* Hero background */
+        .hero-bg {
+            background:
+                radial-gradient(ellipse 80% 60% at 70% 40%, rgba(59, 91, 219, 0.15) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 80% at 90% 20%, rgba(184, 195, 255, 0.08) 0%, transparent 60%),
+                linear-gradient(135deg, #121415 0%, #0c0e0f 50%, #1a1c1d 100%);
+        }
+
+        /* CTA background */
+        .cta-bg {
+            background:
+                radial-gradient(ellipse 60% 60% at 50% 50%, rgba(59, 91, 219, 0.2) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(184, 195, 255, 0.05) 0%, transparent 60%),
+                linear-gradient(180deg, #0c0e0f 0%, #121415 100%);
+        }
+
+        /* Card decorative gradient */
+        .card-accent-bg {
+            background:
+                radial-gradient(ellipse at 80% 30%, rgba(59, 91, 219, 0.12) 0%, transparent 60%),
+                linear-gradient(135deg, rgba(184, 195, 255, 0.03) 0%, transparent 50%);
+        }
+
+        /* Grid mesh subtle pattern */
+        .grid-mesh {
+            background-image:
+                linear-gradient(rgba(184, 195, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(184, 195, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* FAQ transition */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-answer.open {
+            max-height: 200px;
+        }
+
+        /* Animate spin slow for the CRM loader */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-spin-slow {
+            animation: spin-slow 3s linear infinite;
+        }
+
+        /* Subtle float animation for hero accent */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Nav link hover underline */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #b8c3ff;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+            background: #3b5bdb;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav h-20">
+        <div class="flex justify-between items-center max-w-7xl mx-auto px-8 h-full">
+            <a href="#" class="text-2xl font-black tracking-tighter text-white font-headline">
+                COBBLE2
+            </a>
+            <div class="hidden md:flex items-center space-x-10">
+                <a class="nav-link active text-primary font-headline tracking-tight font-bold uppercase text-sm" href="#solutions">Solutions</a>
+                <a class="nav-link text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 font-headline tracking-tight uppercase text-sm" href="#data">Clinical Data</a>
+                <a class="nav-link text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 font-headline tracking-tight uppercase text-sm" href="#process">Our Process</a>
+                <a class="nav-link text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 font-headline tracking-tight uppercase text-sm" href="#faq">FAQ</a>
+            </div>
+            <!-- Mobile menu button -->
+            <button id="mobile-menu-btn" class="md:hidden text-on-surface">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-nav border-t border-outline-variant/10">
+            <div class="px-8 py-6 space-y-4">
+                <a class="block text-primary font-headline font-bold uppercase text-sm" href="#solutions">Solutions</a>
+                <a class="block text-on-surface-variant font-headline font-bold uppercase text-sm" href="#data">Clinical Data</a>
+                <a class="block text-on-surface-variant font-headline font-bold uppercase text-sm" href="#process">Our Process</a>
+                <a class="block text-on-surface-variant font-headline font-bold uppercase text-sm" href="#faq">FAQ</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20">
+
+        <!-- Hero Section -->
+        <section class="relative min-h-[90vh] flex items-center overflow-hidden hero-bg">
+            <!-- Decorative grid mesh -->
+            <div class="absolute inset-0 grid-mesh opacity-50"></div>
+            <!-- Decorative floating orb -->
+            <div class="absolute top-1/4 right-[15%] w-72 h-72 rounded-full bg-primary-container/10 blur-[100px] animate-float"></div>
+            <div class="absolute bottom-1/4 right-[25%] w-48 h-48 rounded-full bg-primary/5 blur-[80px] animate-float" style="animation-delay: -3s;"></div>
+
+            <div class="container mx-auto px-8 relative z-20">
+                <div class="max-w-4xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/20 mb-8">
+                        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                        <span class="text-primary text-[10px] font-bold tracking-[0.2em] uppercase font-headline">Clinical Growth Engine 2.0</span>
+                    </div>
+                    <h1 class="text-7xl md:text-8xl font-headline font-bold leading-[0.9] tracking-tighter text-glow mb-8">
+                        CLINICAL<br />PRECISION<br /><span class="text-primary">ACQUISITION.</span>
+                    </h1>
+                    <p class="text-xl text-on-surface-variant max-w-xl mb-12 font-light leading-relaxed">
+                        We engineer high-fidelity patient pipelines for elite clinics. No fluff. Just qualified medical leads delivered with clinical accuracy.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="clinical-gradient text-on-primary font-headline font-bold py-5 px-10 rounded-md text-sm tracking-widest uppercase hover:opacity-90 transition-all active:scale-[0.98]">
+                            Scale My Practice
+                        </button>
+                        <button class="bg-surface-container-highest text-on-surface font-headline font-bold py-5 px-10 rounded-md text-sm tracking-widest uppercase hover:bg-surface-bright transition-colors active:scale-[0.98]">
+                            View Data Sheets
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Bar -->
+        <section class="bg-surface-container-low py-16">
+            <div class="container mx-auto px-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-12">
+                    <div class="text-sm font-headline font-bold tracking-[0.3em] uppercase text-outline">Trusted by clinical directors at:</div>
+                    <div class="flex flex-wrap justify-center gap-12 opacity-40">
+                        <div class="font-headline font-bold text-xl tracking-tighter">RECOVER_MED</div>
+                        <div class="font-headline font-bold text-xl tracking-tighter">ELITE_SPA</div>
+                        <div class="font-headline font-bold text-xl tracking-tighter">TRT_LABS</div>
+                        <div class="font-headline font-bold text-xl tracking-tighter">NEURO_QUAL</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions Bento Grid -->
+        <section id="solutions" class="py-32 bg-surface">
+            <div class="container mx-auto px-8">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <!-- Section Header -->
+                    <div class="md:col-span-8 mb-12">
+                        <h2 class="text-4xl md:text-6xl font-headline font-bold tracking-tighter mb-4 italic">The Qualification Edge</h2>
+                        <p class="text-on-surface-variant text-lg max-w-2xl">Traditional lead gen is a black hole. We provide clinical transparency at every stage of the funnel.</p>
+                    </div>
+
+                    <!-- Addiction Care Card -->
+                    <div class="md:col-span-7 bg-surface-container-low p-10 rounded-xl relative overflow-hidden group hover:bg-surface-container transition-colors duration-300">
+                        <div class="relative z-10 h-full flex flex-col justify-between">
+                            <div>
+                                <span class="material-symbols-outlined text-primary text-4xl mb-6">emergency</span>
+                                <h3 class="text-3xl font-headline font-bold mb-4">Addiction Care</h3>
+                                <p class="text-on-surface-variant leading-relaxed mb-8">Stop chasing ghost leads. We verify insurance, stage of change, and treatment history before they ever hit your CRM.</p>
+                            </div>
+                            <div class="pt-8 flex justify-between items-center" style="border-top: 1px solid rgba(68, 70, 84, 0.2);">
+                                <span class="text-xs font-headline font-bold tracking-widest text-primary">PRECISION VERIFICATION</span>
+                                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+                        <div class="absolute top-0 right-0 w-1/3 h-full card-accent-bg opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    </div>
+
+                    <!-- TRT Therapy Card -->
+                    <div class="md:col-span-5 bg-primary-container p-10 rounded-xl text-on-primary-container">
+                        <span class="material-symbols-outlined text-4xl mb-6">science</span>
+                        <h3 class="text-3xl font-headline font-bold mb-4">TRT Therapy</h3>
+                        <p class="opacity-80 leading-relaxed mb-8">Targeting high-intent men seeking metabolic optimization. High LTV focus with automated lab-result pre-screening.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3 text-sm font-medium">
+                                <span class="material-symbols-outlined text-sm">check_circle</span> 94% Pre-qualified Ratio
+                            </li>
+                            <li class="flex items-center gap-3 text-sm font-medium">
+                                <span class="material-symbols-outlined text-sm">check_circle</span> Automated CRM Integration
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Med Spa Card -->
+                    <div class="md:col-span-5 bg-surface-container-high p-10 rounded-xl group hover:bg-surface-bright transition-colors duration-300">
+                        <span class="material-symbols-outlined text-tertiary text-4xl mb-6">spa</span>
+                        <h3 class="text-2xl font-headline font-bold mb-4">Med Spas</h3>
+                        <p class="text-on-surface-variant text-sm mb-6">Visual-first qualification for aesthetics, weight loss, and longevity clinics.</p>
+                        <div class="h-32 bg-surface-container-lowest rounded-lg flex items-center justify-center">
+                            <span class="italic text-outline text-xs tracking-widest">VISUAL_QUAL_MODULE</span>
+                        </div>
+                    </div>
+
+                    <!-- CRM Card -->
+                    <div class="md:col-span-7 bg-surface-container-low p-10 rounded-xl flex items-center gap-12 group hover:bg-surface-container transition-colors duration-300">
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-headline font-bold mb-4">Lead CRM</h3>
+                            <p class="text-on-surface-variant text-sm">Real-time dashboards showing exactly where every dollar of your ad spend is converting.</p>
+                        </div>
+                        <div class="hidden lg:flex w-48 h-48 bg-surface-container-highest rounded-full items-center justify-center p-4">
+                            <div class="w-full h-full rounded-full border-[10px] border-primary border-t-transparent animate-spin-slow"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROI Calculator -->
+        <section id="data" class="py-32 bg-surface-container-lowest">
+            <div class="container mx-auto px-8">
+                <div class="max-w-5xl mx-auto bg-surface p-12 rounded-2xl relative" style="box-shadow: 0 40px 80px -20px rgba(59, 91, 219, 0.08);">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                        <div>
+                            <h2 class="text-4xl font-headline font-bold tracking-tighter mb-6">Project Your Growth.</h2>
+                            <p class="text-on-surface-variant mb-12">Adjust the parameters to see how clinical lead qualification compounds your practice's monthly revenue.</p>
+                            <div class="space-y-8">
+                                <!-- Ad Spend Slider -->
+                                <div>
+                                    <div class="flex justify-between mb-4">
+                                        <label class="text-xs font-headline font-bold tracking-widest uppercase">Current Ad Spend</label>
+                                        <span id="spend-value" class="text-primary font-headline font-bold">$10,000</span>
+                                    </div>
+                                    <input type="range" id="spend-slider" min="1000" max="50000" value="10000" step="1000"
+                                        class="w-full h-1.5 bg-surface-container-highest rounded-full appearance-none cursor-pointer accent-primary [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:cursor-pointer" />
+                                </div>
+                                <!-- Patient LTV Slider -->
+                                <div>
+                                    <div class="flex justify-between mb-4">
+                                        <label class="text-xs font-headline font-bold tracking-widest uppercase">Patient LTV</label>
+                                        <span id="ltv-value" class="text-primary font-headline font-bold">$3,500</span>
+                                    </div>
+                                    <input type="range" id="ltv-slider" min="500" max="10000" value="3500" step="500"
+                                        class="w-full h-1.5 bg-surface-container-highest rounded-full appearance-none cursor-pointer accent-primary [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:cursor-pointer" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-surface-container-low p-10 rounded-xl flex flex-col justify-center">
+                            <div class="text-[10px] font-headline font-bold tracking-[0.4em] uppercase text-outline mb-4">Estimated Monthly Return</div>
+                            <div id="roi-value" class="text-7xl font-headline font-bold text-primary mb-2">$84,000</div>
+                            <div class="text-sm font-medium text-on-surface-variant mb-8">+24% Qualified Lead Rate Increase</div>
+                            <button class="w-full clinical-gradient py-4 rounded-md font-headline font-bold uppercase tracking-widest text-xs text-on-primary hover:opacity-90 transition-all active:scale-[0.98]">
+                                Unlock Detailed Audit
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section id="process" class="py-32 bg-surface">
+            <div class="container mx-auto px-8">
+                <div class="text-center mb-24">
+                    <h2 class="text-5xl font-headline font-bold tracking-tighter italic">The Cobble2 Protocol.</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="p-8 md:border-r md:border-outline-variant/10 group">
+                        <div class="text-6xl font-headline font-bold text-surface-container-highest group-hover:text-primary transition-colors duration-300 mb-8">01</div>
+                        <h4 class="text-lg font-headline font-bold mb-4 uppercase tracking-tighter">DATA MINING</h4>
+                        <p class="text-on-surface-variant text-sm leading-relaxed">Identifying high-intent audience clusters based on medical search patterns.</p>
+                    </div>
+                    <div class="p-8 md:border-r md:border-outline-variant/10 group">
+                        <div class="text-6xl font-headline font-bold text-surface-container-highest group-hover:text-primary transition-colors duration-300 mb-8">02</div>
+                        <h4 class="text-lg font-headline font-bold mb-4 uppercase tracking-tighter">QUAL SCRIPTS</h4>
+                        <p class="text-on-surface-variant text-sm leading-relaxed">Custom algorithmic qualification funnels that act as virtual intake nurses.</p>
+                    </div>
+                    <div class="p-8 md:border-r md:border-outline-variant/10 group">
+                        <div class="text-6xl font-headline font-bold text-surface-container-highest group-hover:text-primary transition-colors duration-300 mb-8">03</div>
+                        <h4 class="text-lg font-headline font-bold mb-4 uppercase tracking-tighter">CRM SYNC</h4>
+                        <p class="text-on-surface-variant text-sm leading-relaxed">Seamless injection of qualified patients directly into your scheduling software.</p>
+                    </div>
+                    <div class="p-8 group">
+                        <div class="text-6xl font-headline font-bold text-surface-container-highest group-hover:text-primary transition-colors duration-300 mb-8">04</div>
+                        <h4 class="text-lg font-headline font-bold mb-4 uppercase tracking-tighter">SCALE PHASE</h4>
+                        <p class="text-on-surface-variant text-sm leading-relaxed">Weekly optimization sprints to lower CAC and maximize clinician utilization.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-32 bg-surface-container-low">
+            <div class="container mx-auto px-8 max-w-4xl">
+                <h2 class="text-4xl font-headline font-bold tracking-tighter mb-16 text-center">Frequently Engineered.</h2>
+                <div class="space-y-4">
+                    <div class="faq-item bg-surface rounded-lg overflow-hidden">
+                        <div class="faq-trigger flex justify-between items-center cursor-pointer p-6" onclick="toggleFaq(this)">
+                            <span class="font-headline font-bold text-sm tracking-tight">IS THIS COMPLIANT WITH HIPAA?</span>
+                            <span class="material-symbols-outlined text-primary faq-icon transition-transform duration-300">add</span>
+                        </div>
+                        <div class="faq-answer px-6">
+                            <p class="text-on-surface-variant text-sm leading-relaxed pb-6">Yes. Our entire tech stack is built on SOC-2 and HIPAA-compliant architecture. We prioritize patient privacy and clinic security in every automated qualification script we deploy.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item bg-surface rounded-lg overflow-hidden">
+                        <div class="faq-trigger flex justify-between items-center cursor-pointer p-6" onclick="toggleFaq(this)">
+                            <span class="font-headline font-bold text-sm tracking-tight">HOW QUICKLY CAN WE GET STARTED?</span>
+                            <span class="material-symbols-outlined text-primary faq-icon transition-transform duration-300">add</span>
+                        </div>
+                        <div class="faq-answer px-6">
+                            <p class="text-on-surface-variant text-sm leading-relaxed pb-6">Most clinics are fully onboarded within 7-10 business days. This includes CRM integration, qualification funnel setup, ad creative deployment, and a dedicated launch call with your assigned growth strategist.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-32 cta-bg overflow-hidden relative">
+            <div class="absolute inset-0 grid-mesh opacity-30"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-primary-container/10 blur-[150px]"></div>
+            <div class="container mx-auto px-8 relative z-10 text-center">
+                <h2 class="text-6xl md:text-8xl font-headline font-bold tracking-tighter mb-12">READY FOR<br /><span class="text-primary">PRECISION?</span></h2>
+                <div class="flex flex-col items-center gap-6">
+                    <button class="clinical-gradient text-on-primary font-headline font-bold py-6 px-16 rounded-md text-sm tracking-widest uppercase hover:opacity-90 transition-all active:scale-[0.98]">
+                        Request Trial Access
+                    </button>
+                    <p class="text-primary/30 text-xs font-headline font-bold tracking-[0.5em] uppercase">Limited Slots for Q2 Implementation</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest w-full py-12">
+        <div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex flex-col items-center md:items-start gap-4">
+                <div class="font-headline font-bold text-on-surface text-xl tracking-tighter">COBBLE2</div>
+                <p class="font-body text-xs uppercase tracking-widest text-outline">&copy; 2026 COBBLE2. CLINICAL PRECISION ENGINEERED.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-8">
+                <a class="font-body text-xs uppercase tracking-widest text-outline hover:text-on-surface transition-colors" href="#">Privacy Policy</a>
+                <a class="font-body text-xs uppercase tracking-widest text-outline hover:text-on-surface transition-colors" href="#">Terms of Service</a>
+                <a class="font-body text-xs uppercase tracking-widest text-outline hover:text-on-surface transition-colors" href="#">HIPAA Compliance</a>
+                <a class="font-body text-xs uppercase tracking-widest text-outline hover:text-on-surface transition-colors" href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Accordion
+        function toggleFaq(trigger) {
+            const item = trigger.parentElement;
+            const answer = item.querySelector('.faq-answer');
+            const icon = trigger.querySelector('.faq-icon');
+            const isOpen = answer.classList.contains('open');
+
+            // Close all
+            document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+            document.querySelectorAll('.faq-icon').forEach(i => {
+                i.style.transform = 'rotate(0deg)';
+                i.textContent = 'add';
+            });
+            document.querySelectorAll('.faq-item').forEach(i => {
+                i.style.outline = 'none';
+            });
+            document.querySelectorAll('.faq-trigger span:first-child').forEach(s => {
+                s.classList.remove('text-primary');
+            });
+
+            // Open clicked if it was closed
+            if (!isOpen) {
+                answer.classList.add('open');
+                icon.style.transform = 'rotate(45deg)';
+                item.style.outline = '1px solid rgba(59, 91, 219, 0.2)';
+                trigger.querySelector('span:first-child').classList.add('text-primary');
+            }
+        }
+
+        // ROI Calculator
+        const spendSlider = document.getElementById('spend-slider');
+        const ltvSlider = document.getElementById('ltv-slider');
+        const spendValue = document.getElementById('spend-value');
+        const ltvValue = document.getElementById('ltv-value');
+        const roiValue = document.getElementById('roi-value');
+
+        function formatCurrency(num) {
+            return '$' + num.toLocaleString('en-US');
+        }
+
+        function calculateROI() {
+            const spend = parseInt(spendSlider.value);
+            const ltv = parseInt(ltvSlider.value);
+            // Simple ROI model: (spend / avg cost per lead) * qualification rate * ltv
+            const costPerLead = 45;
+            const qualRate = 0.52;
+            const closeRate = 0.38;
+            const leads = spend / costPerLead;
+            const qualifiedLeads = leads * qualRate;
+            const patients = qualifiedLeads * closeRate;
+            const revenue = Math.round(patients * ltv);
+
+            spendValue.textContent = formatCurrency(spend);
+            ltvValue.textContent = formatCurrency(ltv);
+            roiValue.textContent = formatCurrency(revenue);
+        }
+
+        spendSlider.addEventListener('input', calculateROI);
+        ltvSlider.addEventListener('input', calculateROI);
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('.material-symbols-outlined');
+            icon.textContent = mobileMenu.classList.contains('hidden') ? 'menu' : 'close';
+        });
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active', 'text-primary');
+                link.classList.add('text-on-surface-variant');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active', 'text-primary');
+                    link.classList.remove('text-on-surface-variant');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

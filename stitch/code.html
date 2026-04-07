@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "on-background": "#e2e2e3",
+                        "on-tertiary-container": "#e2e5ff",
+                        "outline": "#8e90a0",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#b8c4ff",
+                        "on-primary-fixed-variant": "#0736ba",
+                        "primary-fixed-dim": "#b8c3ff",
+                        "surface-container": "#1e2021",
+                        "primary-fixed": "#dde1ff",
+                        "on-secondary-fixed": "#151c27",
+                        "primary-container": "#3b5bdb",
+                        "on-primary-fixed": "#001355",
+                        "secondary-fixed": "#dce2f3",
+                        "secondary-fixed-dim": "#c0c7d6",
+                        "on-primary-container": "#e2e5ff",
+                        "tertiary": "#b8c4ff",
+                        "primary": "#b8c3ff",
+                        "on-primary": "#002388",
+                        "on-secondary-fixed-variant": "#404754",
+                        "tertiary-container": "#365ae1",
+                        "inverse-surface": "#e2e2e3",
+                        "surface-bright": "#38393a",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#e2e2e3",
+                        "inverse-on-surface": "#2f3132",
+                        "on-tertiary-fixed-variant": "#0036bc",
+                        "surface-dim": "#121415",
+                        "on-tertiary-fixed": "#001355",
+                        "surface": "#121415",
+                        "on-surface-variant": "#c4c5d6",
+                        "secondary-container": "#404754",
+                        "surface-container-highest": "#333536",
+                        "on-secondary-container": "#aeb5c5",
+                        "inverse-primary": "#3052d2",
+                        "surface-tint": "#b8c3ff",
+                        "background": "#121415",
+                        "outline-variant": "#444654",
+                        "tertiary-fixed": "#dde1ff",
+                        "on-secondary": "#2a313d",
+                        "surface-container-low": "#1a1c1d",
+                        "surface-variant": "#333536",
+                        "secondary": "#c0c7d6",
+                        "surface-container-lowest": "#0c0e0f",
+                        "surface-container-high": "#282a2b",
+                        "on-tertiary": "#002486"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-nav { backdrop-filter: blur(20px); background: rgba(18, 20, 21, 0.8); }
+        .clinical-gradient { background: linear-gradient(135deg, #3b5bdb 0%, #b8c3ff 100%); }
+        .text-glow { text-shadow: 0 0 20px rgba(184, 195, 255, 0.3); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-xl shadow-[0_40px_40px_-5px_rgba(59,91,219,0.06)] h-20">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-8 h-full">
+<div class="text-2xl font-black tracking-tighter text-slate-50 dark:text-slate-50 font-['Space_Grotesk']">
+                SYNTHETIC LABS
+            </div>
+<div class="hidden md:flex items-center space-x-10">
+<a class="text-indigo-400 border-b-2 border-indigo-500 pb-1 font-['Space_Grotesk'] tracking-tight font-bold uppercase text-sm" href="#">Solutions</a>
+<a class="text-slate-400 font-medium hover:text-indigo-300 transition-colors duration-300 font-['Space_Grotesk'] tracking-tight uppercase text-sm" href="#">Clinical Data</a>
+<a class="text-slate-400 font-medium hover:text-indigo-300 transition-colors duration-300 font-['Space_Grotesk'] tracking-tight uppercase text-sm" href="#">Our Labs</a>
+<a class="text-slate-400 font-medium hover:text-indigo-300 transition-colors duration-300 font-['Space_Grotesk'] tracking-tight uppercase text-sm" href="#">Case Studies</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-slate-400 font-['Space_Grotesk'] font-bold uppercase text-sm scale-95 active:scale-90 transition-transform">Login</button>
+<button class="bg-indigo-600 text-white px-6 py-2.5 rounded-lg font-['Space_Grotesk'] font-bold uppercase text-sm scale-95 active:scale-90 transition-transform">Get Started</button>
+</div>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/90 to-transparent z-10"></div>
+<img class="w-full h-full object-cover" data-alt="Modern clinical research laboratory with high-tech equipment and cool blue lighting, sophisticated medical tech atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPoUd4L-AZDCVeFGCvk-x9gSwbkqD5cJsIdQc-plFgPgEr1ooljF4cB2NbzUfmYxvzirQfBhcKDQpiN4OWuh1yR_YbMSTLorIAko5Jx9FGOfscPunkdCotaG87eUSryKxoHjFdzTG4GvDCHYHRO0547-kZbfDOyYwnk3fBQzPTYh5O5jTxEIQovR6uhAq9zdv-JQZi6FuoS8etsCvOzsnG236kpwVVb7lGLjuobeQg4qLYkKKD-rtlDxBXWZ4DmFkjgaz8lG3HOAs"/>
+</div>
+<div class="container mx-auto px-8 relative z-20">
+<div class="max-w-4xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/20 border border-primary/20 mb-8">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-primary text-[10px] font-bold tracking-[0.2em] uppercase font-headline">Clinical Growth Engine 2.0</span>
+</div>
+<h1 class="text-7xl md:text-8xl font-headline font-bold leading-[0.9] tracking-tighter text-glow mb-8">
+                        SYNTHETIC <br/>PRECISION <br/><span class="text-primary">ACQUISITION.</span>
+</h1>
+<p class="text-xl text-on-surface-variant max-w-xl mb-12 font-light leading-relaxed">
+                        We engineer high-fidelity patient pipelines for elite clinics. No fluff. Just qualified medical leads delivered with clinical accuracy.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="clinical-gradient text-on-primary font-headline font-bold py-5 px-10 rounded-md text-sm tracking-widest uppercase hover:opacity-90 transition-all">Scale My Practice</button>
+<button class="bg-surface-container-highest text-on-surface font-headline font-bold py-5 px-10 rounded-md text-sm tracking-widest uppercase border border-outline-variant/30">View Data Sheets</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Bar -->
+<section class="bg-surface-container-low py-16 border-y border-outline-variant/10">
+<div class="container mx-auto px-8">
+<div class="flex flex-col md:flex-row items-center justify-between gap-12">
+<div class="text-sm font-headline font-bold tracking-[0.3em] uppercase text-outline">Trusted by clinical directors at:</div>
+<div class="flex flex-wrap justify-center gap-12 opacity-50 grayscale contrast-125">
+<div class="flex items-center gap-2 font-headline font-bold text-xl tracking-tighter">RECOVER_MED</div>
+<div class="flex items-center gap-2 font-headline font-bold text-xl tracking-tighter">ELITE_SPA</div>
+<div class="flex items-center gap-2 font-headline font-bold text-xl tracking-tighter">TRT_LABS</div>
+<div class="flex items-center gap-2 font-headline font-bold text-xl tracking-tighter">NEURO_QUAL</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Problem/Solution Bento Grid -->
+<section class="py-32 bg-surface">
+<div class="container mx-auto px-8">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Section Header -->
+<div class="md:col-span-8 mb-12">
+<h2 class="text-4xl md:text-6xl font-headline font-bold tracking-tighter mb-4 italic">The Qualification Edge</h2>
+<p class="text-on-surface-variant text-lg max-w-2xl">Traditional lead gen is a black hole. We provide clinical transparency at every stage of the funnel.</p>
+</div>
+<!-- Addiction Care Card -->
+<div class="md:col-span-7 bg-surface-container-low p-10 rounded-xl relative overflow-hidden group">
+<div class="relative z-10 h-full flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary text-4xl mb-6">emergency</span>
+<h3 class="text-3xl font-headline font-bold mb-4">Addiction Care</h3>
+<p class="text-on-surface-variant leading-relaxed mb-8">Stop chasing ghost leads. We verify insurance, stage of change, and treatment history before they ever hit your CRM.</p>
+</div>
+<div class="pt-8 border-t border-outline-variant/20 flex justify-between items-center">
+<span class="text-xs font-headline font-bold tracking-widest text-primary">PRECISION VERIFICATION</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</div>
+<div class="absolute top-0 right-0 w-1/3 h-full opacity-10 group-hover:opacity-20 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="Abstract medical technology background with molecular structures and glowing blue light pathways" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNLJXfzBUoNoIIvgTYa0Ag_QMWo8ywIz4yBX0pymlyzbBEqWAkQjHazRbQyZhwDNZr4eCFJ3wbaQdqGIdYkR7YsYU3O5FuPxsaND1JLqUt_fQelTu8OFvKhDzeAdIowb5FUU6fRdvF-PJ0ZEE_dTvEkKfgGLkLC5WChlEw8FLM88meYlxnPKeL9FuVVuwGBIYfraMjn0tD0CV4BVtplE0RlUcOxYLyUDtCQkdghZRut55a4eB4nb4XVOMAUZfIKZ8ITXJdYjAOgro"/>
+</div>
+</div>
+<!-- TRT Therapy Card -->
+<div class="md:col-span-5 bg-primary-container p-10 rounded-xl text-on-primary-container">
+<span class="material-symbols-outlined text-4xl mb-6">science</span>
+<h3 class="text-3xl font-headline font-bold mb-4">TRT Therapy</h3>
+<p class="opacity-80 leading-relaxed mb-8">Targeting high-intent men seeking metabolic optimization. High LTV focus with automated lab-result pre-screening.</p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3 text-sm font-medium"><span class="material-symbols-outlined text-sm">check_circle</span> 94% Pre-qualified Ratio</li>
+<li class="flex items-center gap-3 text-sm font-medium"><span class="material-symbols-outlined text-sm">check_circle</span> Automated CRM Integration</li>
+</ul>
+</div>
+<!-- Med Spa Card -->
+<div class="md:col-span-5 bg-surface-container-high p-10 rounded-xl">
+<span class="material-symbols-outlined text-tertiary text-4xl mb-6">spa</span>
+<h3 class="text-2xl font-headline font-bold mb-4">Med Spas</h3>
+<p class="text-on-surface-variant text-sm mb-6">Visual-first qualification for aesthetics, weight loss, and longevity clinics.</p>
+<div class="h-32 bg-surface-container-lowest rounded-lg border border-outline-variant/10 flex items-center justify-center italic text-outline text-xs tracking-widest">VISUAL_QUAL_MODULE</div>
+</div>
+<!-- CRM Card -->
+<div class="md:col-span-7 bg-surface-container-low p-10 rounded-xl flex items-center gap-12">
+<div class="flex-1">
+<h3 class="text-2xl font-headline font-bold mb-4">Lead CRM</h3>
+<p class="text-on-surface-variant text-sm">Real-time dashboards showing exactly where every dollar of your ad spend is converting.</p>
+</div>
+<div class="hidden lg:block w-48 h-48 bg-surface-container-highest rounded-full flex items-center justify-center p-4">
+<div class="w-full h-full rounded-full border-[10px] border-primary border-t-transparent animate-spin-slow"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ROI Calculator -->
+<section class="py-32 bg-surface-container-lowest">
+<div class="container mx-auto px-8">
+<div class="max-w-5xl mx-auto bg-surface p-12 rounded-2xl shadow-2xl relative border border-outline-variant/5">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+<div>
+<h2 class="text-4xl font-headline font-bold tracking-tighter mb-6">Project Your Growth.</h2>
+<p class="text-on-surface-variant mb-12">Adjust the parameters to see how clinical lead qualification compounds your practice's monthly revenue.</p>
+<div class="space-y-8">
+<div>
+<div class="flex justify-between mb-4">
+<label class="text-xs font-headline font-bold tracking-widest uppercase">Current Ad Spend</label>
+<span class="text-primary font-headline font-bold">$10,000</span>
+</div>
+<div class="h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-1/3"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-4">
+<label class="text-xs font-headline font-bold tracking-widest uppercase">Patient LTV</label>
+<span class="text-primary font-headline font-bold">$3,500</span>
+</div>
+<div class="h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-10 rounded-xl flex flex-col justify-center border border-primary/10">
+<div class="text-[10px] font-headline font-bold tracking-[0.4em] uppercase text-outline mb-4">Estimated Monthly Return</div>
+<div class="text-7xl font-headline font-bold text-primary mb-2">$84,000</div>
+<div class="text-sm font-medium text-on-surface-variant mb-8">+24% Qualified Lead Rate Increase</div>
+<button class="w-full clinical-gradient py-4 rounded font-headline font-bold uppercase tracking-widest text-xs">Unlock Detailed Audit</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Process Section -->
+<section class="py-32">
+<div class="container mx-auto px-8">
+<div class="text-center mb-24">
+<h2 class="text-5xl font-headline font-bold tracking-tighter italic">The Synthetic Protocol.</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="p-8 border-r border-outline-variant/10 last:border-none group">
+<div class="text-6xl font-headline font-bold text-surface-container-highest group-hover:text-primary transition-colors mb-8">01</div>
+<h4 class="text-lg font-headline font-bold mb-4 uppercase tracking-tighter">DATA MINING</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Identifying high-intent audience clusters based on medical search patterns.</p>
+</div>
+<div class="p-8 border-r border-outline-variant/10 last:border-none group">
+<div class="text-6xl font-headline font-bold text-surface-container-highest group-hover:text-primary transition-colors mb-8">02</div>
+<h4 class="text-lg font-headline font-bold mb-4 uppercase tracking-tighter">QUAL SCRIPTS</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Custom algorithmic qualification funnels that act as virtual intake nurses.</p>
+</div>
+<div class="p-8 border-r border-outline-variant/10 last:border-none group">
+<div class="text-6xl font-headline font-bold text-surface-container-highest group-hover:text-primary transition-colors mb-8">03</div>
+<h4 class="text-lg font-headline font-bold mb-4 uppercase tracking-tighter">CRM SYNC</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Seamless injection of qualified patients directly into your scheduling software.</p>
+</div>
+<div class="p-8 border-r border-outline-variant/10 last:border-none group">
+<div class="text-6xl font-headline font-bold text-surface-container-highest group-hover:text-primary transition-colors mb-8">04</div>
+<h4 class="text-lg font-headline font-bold mb-4 uppercase tracking-tighter">SCALE PHASE</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Weekly optimization sprints to lower CAC and maximize clinician utilization.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-32 bg-surface-container-low">
+<div class="container mx-auto px-8 max-w-4xl">
+<h2 class="text-4xl font-headline font-bold tracking-tighter mb-16 text-center">Frequently Engineered.</h2>
+<div class="space-y-4">
+<div class="bg-surface p-6 rounded-lg">
+<div class="flex justify-between items-center cursor-pointer">
+<span class="font-headline font-bold text-sm tracking-tight">HOW DO YOU VERIFY INSURANCE?</span>
+<span class="material-symbols-outlined text-primary">add</span>
+</div>
+</div>
+<div class="bg-surface p-6 rounded-lg">
+<div class="flex justify-between items-center cursor-pointer">
+<span class="font-headline font-bold text-sm tracking-tight">WHAT IS THE TYPICAL LEAD-TO-CONSULT RATE?</span>
+<span class="material-symbols-outlined text-primary">add</span>
+</div>
+</div>
+<div class="bg-surface p-6 rounded-lg border border-primary/20">
+<div class="flex justify-between items-center cursor-pointer mb-4">
+<span class="font-headline font-bold text-sm tracking-tight text-primary">IS THIS COMPLIANT WITH HIPAA?</span>
+<span class="material-symbols-outlined text-primary rotate-45">add</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed">Yes. Our entire tech stack is built on SOC-2 and HIPAA-compliant architecture. We prioritize patient privacy and clinic security in every automated qualification script we deploy.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-32 bg-slate-900 overflow-hidden relative">
+<div class="absolute inset-0 opacity-20">
+<img class="w-full h-full object-cover" data-alt="Digital representation of complex data networks and medical charts on a futuristic glass display" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4ia0uDaY2NdBz9TIEi7HbIKNE6ls_8aFo9j6FukRvRdrv2nIyscevrrs6ZZ_ShMO1LG-BVZh8f-aLm0V8ExKcaCDfYTwChe-EVChDgkrcD-o9pCeTBetX-v2mNHFrwY-yE-Fb03sTpA0WQ-OjDmKXKQZ_W7j-seepQ_irEQnia2gPmsgYF8xXd6MD05JgN7uc5d-qsAYcIeS7C3H71x1SoccwzNvr3jondHmMbt0I1-WpefIgvuioRiW-eZXeoCLZ7muNvyHNHpo"/>
+</div>
+<div class="container mx-auto px-8 relative z-10 text-center">
+<h2 class="text-6xl md:text-8xl font-headline font-bold tracking-tighter mb-12">READY FOR <br/><span class="text-indigo-400">PRECISION?</span></h2>
+<div class="flex flex-col items-center gap-6">
+<button class="bg-indigo-600 text-white font-headline font-bold py-6 px-16 rounded-md text-sm tracking-widest uppercase hover:bg-indigo-500 transition-all scale-105">Request Trial Access</button>
+<p class="text-indigo-300/50 text-xs font-headline font-bold tracking-[0.5em] uppercase">Limited Slots for Q4 Implementation</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-950 w-full py-12 border-t border-slate-900">
+<div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="font-['Space_Grotesk'] font-bold text-slate-200 text-xl tracking-tighter">SYNTHETIC LABS</div>
+<p class="font-['Inter'] text-xs uppercase tracking-widest text-slate-500">© 2024 SYNTHETIC LABS. CLINICAL PRECISION ENGINEERED.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-slate-600 hover:text-slate-300 transition-opacity opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-slate-600 hover:text-slate-300 transition-opacity opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-slate-600 hover:text-slate-300 transition-opacity opacity-80 hover:opacity-100" href="#">HIPAA Compliance</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-slate-600 hover:text-slate-300 transition-opacity opacity-80 hover:opacity-100" href="#">Contact</a>
+</div>
+</div>
+</footer>
+</body></html>
